@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import {
-  ArrowLeft, ArrowUpLeft, BadgeCheck, ChevronLeft, ChevronRight,
+  ArrowLeft, ArrowUpLeft, BadgeCheck,
   Heart, Menu, Minus, Plus, Search, ShoppingBag, Sparkles, Truck,
   X, ShieldCheck, Headphones, Trash2, Star
 } from 'lucide-react';
@@ -64,8 +64,8 @@ export default function App() {
     });
   };
   const sendOrder = () => {
-    const lines = cartItems.map(p => `• ${p.name} × ${cart[p.id]} — ${money(p.price * cart[p.id])}`).join('%0A');
-    const message = encodeURIComponent(`مرحباً متجر لجين ستور، أود الاستفسار عن طلبي:%0A${lines}%0Aالإجمالي: ${money(subtotal)}`);
+    const lines = cartItems.map(p => `• ${p.name} × ${cart[p.id]} — ${money(p.price * cart[p.id])}`).join('\n');
+    const message = encodeURIComponent(`مرحباً متجر لجين ستور، أود الاستفسار عن طلبي:\n${lines}\nالإجمالي: ${money(subtotal)}`);
     window.open(`https://wa.me/967782741431?text=${message}`, '_blank', 'noopener,noreferrer');
   };
   const toggleFavorite = (id: number) => setFavorites(prev => prev.includes(id) ? prev.filter(x => x !== id) : [...prev, id]);
@@ -122,7 +122,7 @@ export default function App() {
         <section className="section categories-section" id="categories">
           <div className="section-heading"><div><span className="section-kicker">تسوق حسب اهتمامك</span><h2>اكتشف <em>أقسامنا</em></h2><p>عالم من الاختيارات المصممة لتناسب احتياجاتك اليومية.</p></div><a href="#products" className="view-all">جميع المنتجات <ArrowLeft size={16} /></a></div>
           <div className="category-grid">
-            {categories.map((cat, i) => <button className="category-card" key={cat.name} onClick={() => { setActiveCategory(cat.name); document.getElementById('products')?.scrollIntoView({ behavior: 'smooth' }); }}>
+            {categories.map(cat => <button className="category-card" key={cat.name} onClick={() => { setActiveCategory(cat.name); document.getElementById('products')?.scrollIntoView({ behavior: 'smooth' }); }}>
               <img src={cat.image} alt={cat.name} /><span className="category-shade"></span><span className="category-icon">{cat.icon}</span><span className="category-info"><b>{cat.name}</b><small>{cat.subtitle}</small></span><span className="category-arrow"><ArrowUpLeft size={18} /></span>
             </button>)}
           </div>
