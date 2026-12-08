@@ -77,8 +77,7 @@ export default function App() {
         <div className="header-inner">
           <button className="icon-btn mobile-toggle" aria-label="فتح القائمة" onClick={() => setMobileMenu(!mobileMenu)}><Menu /></button>
           <a className="brand" href="#home" aria-label="لجين ستور">
-            <span className="brand-mark"><span>ل</span></span>
-            <span className="brand-copy"><b>LAJEEN <i>STORE</i></b><small>متجر لجين ستور</small></span>
+            <img className="brand-logo" src="/images/brand/lajeen-logo.png" alt="شعار لجين ستور" />
           </a>
           <nav className={mobileMenu ? 'nav nav-open' : 'nav'}>
             <a href="#home" onClick={() => setMobileMenu(false)}>الرئيسية</a>
@@ -164,7 +163,7 @@ export default function App() {
       </main>
 
       <footer className="footer" id="contact">
-        <div className="footer-main"><div className="footer-brand"><a className="brand" href="#home"><span className="brand-mark"><span>ل</span></span><span className="brand-copy"><b>LAJEEN <i>STORE</i></b><small>متجر لجين ستور</small></span></a><p>كل ما تحتاجه.. في مكان واحد.<br />تجربة تسوق أقرب لاحتياجاتك.</p></div>
+        <div className="footer-main"><div className="footer-brand"><a className="brand" href="#home"><img className="brand-logo" src="/images/brand/lajeen-logo.png" alt="شعار لجين ستور" /></a><p>كل ما تحتاجه.. في مكان واحد.<br />تجربة تسوق أقرب لاحتياجاتك.</p></div>
           <div className="footer-links"><b>روابط سريعة</b><a href="#home">الرئيسية</a><a href="#categories">الأقسام</a><a href="#products">منتجاتنا</a><a href="#about">من نحن</a></div>
           <div className="footer-links"><b>أقسامنا</b>{categories.map(c => <a key={c.name} href="#products" onClick={() => setActiveCategory(c.name)}>{c.name}</a>)}</div>
           <div className="footer-contact"><b>يسعدنا تواصلك</b><p>للطلب والاستفسار، تواصل معنا مباشرة.</p><a href="https://wa.me/967782741431" target="_blank" rel="noreferrer" className="whatsapp-link">تواصل عبر واتساب <ArrowUpLeft size={16} /></a><small>abodyxxx2025@gmail.com</small></div>
